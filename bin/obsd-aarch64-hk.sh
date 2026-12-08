@@ -149,8 +149,10 @@ git -C "$SRC" archive --prefix=hdf5-hk/ "$REF" | gzip -1 > "$TGZ" &&
   { log "ERROR: copying source to the VM failed"; exit 1; }
 rm -f "$TGZ"
 
-# The guest script: AWS libraries on first use, fresh tree, 3 h per-test
-# timeout, no 1 h testhdf5 alarm, and the S3 test environment.
+# The guest script: AWS libraries on first use, fresh tree, 6 h per-test
+# timeout (dsets alone takes ~2.9 h here), no test alarms (the 1 h testhdf5
+# alarm set in CMakeTests.cmake and the 20 min default of the other tests:
+# io_perf takes ~19.5 min here), and the S3 test environment.
 gssh "cat > /home/obsd-aarch64-hk-guest.sh" <<EOF
 #!/bin/sh
 cd /home || exit 1
@@ -177,7 +179,8 @@ export HDF5_ROS3_TEST_BUCKET_URL=http://192.168.122.1:$S3PORT/$S3BUCKET
 export AWS_ENDPOINT_URL=http://192.168.122.1:$S3PORT
 export HDF5_ROS3_VFD_FORCE_PATH_STYLE=1
 export AWS_SHARED_CREDENTIALS_FILE=/home/s3-credentials AWS_PROFILE=ros3_vfd_test
-CMAKE_BUILD_PARALLEL_LEVEL=4 ctest -D Experimental -C Release -j4 --timeout 10800
+export HDF5_ALARM_SECONDS=0
+CMAKE_BUILD_PARALLEL_LEVEL=4 ctest -D Experimental -C Release -j4 --timeout 21600
 echo "=== $COMMIT ctest rc=\$? end \$(date)"
 EOF
 
