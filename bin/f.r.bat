@@ -21,6 +21,6 @@ if errorlevel 1 (
   cd ..
   exit /b 1
 )
-D:\VS\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\ctest.exe -D Continuous
+D:\VS\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\ctest.exe -D Continuous --timeout 3600
 REM ctest  -D Experimental
 cd ..
