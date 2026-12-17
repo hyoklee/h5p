@@ -69,6 +69,6 @@ if errorlevel 1 (
 )
 REM Same dashboard shape as the workflow's HDF5options.cmake: MODEL "MPI" / GROUP "MPI",
 REM ctest_test_args INCLUDE MPI_TEST, CTEST_TEST_TIMEOUT 300, output to hdf5.log.
-%CTEST_EXE% -M Experimental --group MPI -T Start -T Configure -T Build -T Test -T Submit -C %BUILD_MODE% -R MPI_TEST --timeout 300 -O hdf5.log
+%CTEST_EXE% -M Experimental  -T Start -T Configure -T Build -T Test -T Submit -C %BUILD_MODE% -O m.r.log
 cd ..
 endlocal
