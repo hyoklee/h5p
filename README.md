@@ -4,7 +4,7 @@
 
 * Rewrite HDF5 model and format for parallel processing on distributed systems.
 * Optimize HDF5 library & tools for parallel processing on distributed systems.
-* Improve security and reliability for parallel processing on distributed systems.
+* Improve security & reliability for parallel processing on distributed systems.
 
 ## Problems
 
