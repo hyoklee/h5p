@@ -65,7 +65,7 @@ cd msmpi
   -DDART_TESTING_TIMEOUT=300 ^
   -DCTEST_DROP_SITE_INIT:STRING="my.cdash.org" ^
   -DSITE="poe" ^
-  -DBUILDNAME="hk/x86_64/win-11/msvc-14.51/msmpi-10.1/p" ^
+  -DBUILDNAME="hk/msvc-14.51/msmpi-10.1/p" ^
   ..
 if errorlevel 1 (
   echo CMake configure failed, skipping ctest.
@@ -74,6 +74,7 @@ if errorlevel 1 (
 )
 REM Same dashboard shape as the workflow's HDF5options.cmake: MODEL "MPI" / GROUP "MPI",
 REM ctest_test_args INCLUDE MPI_TEST, CTEST_TEST_TIMEOUT 300, output to hdf5.log.
-%CTEST_EXE% -M Experimental --group MPI -T Start -T Configure -T Build -T Test -T Submit -C %BUILD_MODE% -R MPI_TEST --timeout 300 -O hdf5.log
+REM %CTEST_EXE% -M Experimental --group MPI -T Start -T Configure -T Build -T Test -T Submit -C %BUILD_MODE% -R MPI_TEST --timeout 300 -O hdf5.log
+%CTEST_EXE% -D Experimental
 cd ..
 endlocal
