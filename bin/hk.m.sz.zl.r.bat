@@ -38,7 +38,7 @@ if exist msmpi rmdir /q /s msmpi
 mkdir msmpi
 cd msmpi
 %CMAKE_EXE% -G Ninja --log-level=VERBOSE ^
-  -DBUILDNAME="hk/msvc-14.44/msmpi-10.1/sz-enc/zl/p" ^
+  -DBUILDNAME="hk/msvc-14.44/msmpi-10.1/sz/zl/p" ^
   -DCMAKE_BUILD_TYPE=%BUILD_MODE% ^
   -DCMAKE_C_COMPILER="%MSVC:\=/%/bin/Hostx64/x64/cl.exe" ^
   -DCMAKE_CXX_COMPILER="%MSVC:\=/%/bin/Hostx64/x64/cl.exe" ^
@@ -53,7 +53,7 @@ cd msmpi
   -DHDF5_BUILD_FORTRAN:BOOL=OFF ^
   -DHDF5_ENABLE_ZLIB_SUPPORT:BOOL=ON ^
   -DHDF5_ENABLE_SZIP_SUPPORT:BOOL=ON ^
-  -DHDF5_ENABLE_SZIP_ENCODING:BOOL=OFF ^
+  -DHDF5_ENABLE_SZIP_ENCODING:BOOL=ON ^
   -DHDF5_ENABLE_PLUGIN_SUPPORT:BOOL=OFF ^
   -DLIBAEC_USE_LOCALCONTENT:BOOL=OFF ^
   -DZLIB_USE_LOCALCONTENT:BOOL=OFF ^
@@ -68,6 +68,6 @@ if errorlevel 1 (
   cd ..
   exit /b 1
 )
-%CTEST_EXE% -D Continuous
+%CTEST_EXE% -D Experimental
 cd ..
 endlocal
